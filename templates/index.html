@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.total_tasks }}</span>
+        <span class="stat-label">Всего задач</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.completed_tasks }}</span>
+        <span class="stat-label">Выполнено</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.total_users }}</span>
+        <span class="stat-label">Пользователей</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ stats.high_priority_tasks }}</span>
+        <span class="stat-label">Высокий приоритет</span>
+    </div>
+</div>
+
+<!-- <div class="card">
+    <h3>🎯 О приложении</h3>
+    <p>Это демонстрационное FastAPI приложение с Gruvbox-стилизацией и SQLite базой данных.</p>
+    <p><strong>Возможности:</strong></p>
+    <ul style="margin-left: 2rem; margin-top: 1rem;">
+        <li>Управление задачами (CRUD операции)</li>
+        <li>Система пользователей</li>
+        <li>Автоматическая документация API</li>
+        <li>Асинхронные операции</li>
+        <li>Gruvbox цветовая схема</li>
+    </ul>
+</div> -->
+
+<div class="card">
+    <!-- <h3>Быстрые действия</h3> -->
+    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <a href="/tasks" class="btn btn-primary">Управление задачами</a>
+        <a href="/users" class="btn btn-success">Управление пользователями</a>
+        <a href="/docs" class="btn btn-warning" target="_blank">API Документация</a>
+    </div>
+</div>
+{% endblock %}

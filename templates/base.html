@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КАЛ</title>
+    <link rel="stylesheet" href="/static/css/gruvbox.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ЗДАРОВА, КАЛ</h1>
+            <p>прочитал - жопу проебал</p>
+        </div>
+
+        <nav class="nav-tabs">
+            <a href="/" class="nav-tab {% if request.url.path == '/' %}active{% endif %}">Главная</a>
+            <a href="/tasks" class="nav-tab {% if request.url.path == '/tasks' %}active{% endif %}">Задачи</a>
+            <a href="/users" class="nav-tab {% if request.url.path == '/users' %}active{% endif %}">Пользователи</a>
+            <a href="/docs" class="nav-tab" target="_blank">API</a>
+        </nav>
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

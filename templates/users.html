@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h3>Создать пользователя</h3>
+    <form id="userForm">
+        <div class="form-group">
+            <label class="form-label">Имя пользователя</label>
+            <input type="text" name="username" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Полное имя</label>
+            <input type="text" name="full_name" class="form-input" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Создать пользователя</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Список пользователей</h3>
+    <div id="userList" class="user-list">
+        {% for user in users %}
+        <div class="user-card">
+            <h4>{{ user.full_name }}</h4>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Создан:</strong> {{ user.created_at }}</p>
+            <p><strong>Статус:</strong>
+                <span style="color: {% if user.is_active %}var(--green){% else %}var(--red){% endif %};">
+                    {{ "Активен" if user.is_active else "Неактивен" }}
+                </span>
+            </p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
